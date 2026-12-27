@@ -16,6 +16,8 @@ namespace OpenTabletDriver.Configurations.Parsers.Huion
                 case 0xe3:
                     // Group buttons, no way to use them properly for now
                     return new UCLogicAuxReport(data);
+                case 0x00 when data[0] == 0x03:
+                    return new InspiroyAndroidAuxReport(data);
                 case 0xf1:
                     return new InspiroyRelWheelReport(data);
                 case 0x00:
